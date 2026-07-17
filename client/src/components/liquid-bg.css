@@ -1,0 +1,132 @@
+/* ========================================
+   Liquid Glass Pillar Background
+   Layer 1: base image
+   Layer 2: pillar refraction (per-column)
+   Layer 3: pillar surface highlights
+   ======================================== */
+
+.liquid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ── Layer 1: Base image ── */
+.liquid-bg-base-img {
+  position: absolute;
+  inset: 0;
+  background-image: url('/bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ── Layer 1b: Dark veil for readability ── */
+.liquid-bg-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 6, 18, 0.48);
+  pointer-events: none;
+}
+
+/* ── Layer 2: Glass pillar (one per column) ── */
+.glass-pillar {
+  position: absolute;
+  top: -5%;
+  height: 110%;
+  border-radius: 50px;
+  overflow: hidden;
+}
+
+/* Refraction core — takes bg image through SVG displacement */
+.glass-pillar-core {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url('/bg.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: url('#glassPillarRefract');
+  transform: scale(1.02); /* slight stretch for lens effect */
+}
+
+/* ── Layer 3: Surface highlights ── */
+/* Front sheen */
+.glass-pillar-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.07) 0%,
+    rgba(255,255,255,0.14) 25%,
+    transparent 40%,
+    transparent 60%,
+    rgba(255,255,255,0.04) 85%,
+    rgba(255,255,255,0.08) 100%
+  );
+  pointer-events: none;
+}
+
+/* Rim light — thin edge glow */
+.glass-pillar-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 40px rgba(255,255,255,0.04),
+    inset 2px 0 3px rgba(255,255,255,0.10),
+    inset -2px 0 3px rgba(255,255,255,0.04);
+  pointer-events: none;
+}
+
+/* Pillar positions, widths, animation */
+.p1 { left: 4%;  width: 110px; }
+.p2 { left: 18%; width: 170px; }
+.p3 { left: 36%; width: 90px;  }
+.p4 { left: 52%; width: 190px; }
+.p5 { left: 70%; width: 120px; }
+.p6 { left: 86%; width: 150px; }
+
+/* Breathing animation — subtle for glass feel */
+@keyframes glassBreathe {
+  0%   { opacity: 0.40; transform: scaleX(1.00); }
+  50%  { opacity: 0.55; transform: scaleX(1.03); }
+  100% { opacity: 0.40; transform: scaleX(1.00); }
+}
+
+.glass-pillar {
+  animation: glassBreathe var(--breathe-dur, 10s) ease-in-out infinite;
+}
+.p1 { --breathe-dur: 11s; }
+.p2 { --breathe-dur: 14s; }
+.p3 { --breathe-dur: 9s;  }
+.p4 { --breathe-dur: 15s; }
+.p5 { --breathe-dur: 12s; }
+.p6 { --breathe-dur: 10s; }
+
+/* Stagger start times so they don't pulse together */
+.glass-pillar:nth-child(1) { animation-delay: 0s; }
+.glass-pillar:nth-child(2) { animation-delay: -3s; }
+.glass-pillar:nth-child(3) { animation-delay: -6s; }
+.glass-pillar:nth-child(4) { animation-delay: -1s; }
+.glass-pillar:nth-child(5) { animation-delay: -4s; }
+.glass-pillar:nth-child(6) { animation-delay: -7s; }
+
+/* ── SVG filter (hidden) ── */
+.liquid-bg-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .glass-pillar { animation: none; opacity: 0.20; }
+  .p2, .p4, .p6 { display: none; }
+  .p1 { left: 6%;  width: 80px; }
+  .p3 { left: 38%; width: 110px; }
+  .p5 { left: 68%; width: 90px; }
+}

@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Database (auto-generated on startup)
+db/zenith.db
+db/zenith.db-shm
+db/zenith.db-wal
+
+# Runtime data directories (auto-created on startup, see server.js)
+output/
+uploads/
+
+# Environment & logs
+.env
+*.log
